@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+
+<main class="results">
+  <h2>Movies for when you're feeling <%= mood %></h2>
+  <a href="/movies" class="back-link">Pick a different mood</a>
+
+  <% if (movies.length === 0) { %>
+    <p>No movies found. Try a different mood.</p>
+  <% } else { %>
+    <div class="movie-grid">
+      <% movies.forEach(movie => { %>
+        <div class="movie-card">
+          <img src="<%= movie.Poster !== 'N/A' ? movie.Poster : '' %>" alt="<%= movie.Title %>">
+          <div class="movie-info">
+            <h3><%= movie.Title %></h3>
+            <p><%= movie.Year %></p>
+
+            <form action="/watchlist/add" method="POST">
+              <input type="hidden" name="imdbID" value="<%= movie.imdbID %>">
+              <input type="hidden" name="title" value="<%= movie.Title %>">
+              <input type="hidden" name="year" value="<%= movie.Year %>">
+              <input type="hidden" name="poster" value="<%= movie.Poster %>">
+              <input type="hidden" name="mood" value="<%= mood %>">
+              <input type="text" name="note" placeholder="Add a note...">
+              <button type="submit">Save to Watchlist</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

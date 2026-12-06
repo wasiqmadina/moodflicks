@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+<main class="home">
+  <h1>How are you feeling?</h1>
+  <p>Pick a mood and we'll find the perfect movie for you.</p>
+
+  <form action="/movies/search" method="POST" class="mood-form">
+    <div class="mood-grid">
+      <button type="submit" name="mood" value="happy">Happy</button>
+      <button type="submit" name="mood" value="sad">Sad</button>
+      <button type="submit" name="mood" value="excited">Excited</button>
+      <button type="submit" name="mood" value="romantic">Romantic</button>
+      <button type="submit" name="mood" value="scared">Scared</button>
+      <button type="submit" name="mood" value="bored">Bored</button>
+      <button type="submit" name="mood" value="inspired">Inspired</button>
+    </div>
+  </form>
+</main>
+
+<%- include('partials/footer') %>

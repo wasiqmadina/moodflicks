@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<main class="watchlist">
+  <h2>My Watchlist</h2>
+
+  <% if (entries.length === 0) { %>
+    <p>Nothing saved yet. <a href="/movies">Find a movie</a></p>
+  <% } else { %>
+    <div class="movie-grid">
+      <% entries.forEach(entry => { %>
+        <div class="movie-card <%= entry.watched ? 'watched' : '' %>">
+          <img src="<%= entry.poster !== 'N/A' ? entry.poster : '' %>" alt="<%= entry.title %>">
+          <div class="movie-info">
+            <h3><%= entry.title %></h3>
+            <p><%= entry.year %></p>
+            <p>Mood: <%= entry.mood %></p>
+            <% if (entry.note) { %>
+              <p><%= entry.note %></p>
+            <% } %>
+
+            <form action="/watchlist/watched/<%= entry._id %>" method="POST">
+              <button type="submit"><%= entry.watched ? 'Mark Unwatched' : 'Mark Watched' %></button>
+            </form>
+
+            <form action="/watchlist/delete/<%= entry._id %>" method="POST">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>
